@@ -102,7 +102,11 @@ export const useUser = () => {
                 handleUserFormVisibility();
                 navigate('/users');
             } else {
-                throw new Error('Invalid response from server');
+                Swal.fire(
+                    'Error',
+                    'There was an error processing your request.',
+                    'error'
+                );
             }
         } catch (error) {
             console.error("Error handling user addition/editing:", error);
