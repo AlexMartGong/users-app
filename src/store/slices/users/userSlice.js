@@ -31,7 +31,7 @@ export const userSlice = createSlice({
             state.visibleForm = false;
         },
         userRemove: (state, action) => {
-            state.users = state.users.filter(user => user.id !== action.payload.id);
+            state.users = state.users.filter(user => user.id !== action.payload);
         },
         userEdit: (state, action) => {
             state.users = state.users.map(user => {

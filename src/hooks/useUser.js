@@ -1,9 +1,7 @@
 import {ADD_USER, EDIT_USER} from "../reducers/userAction.js";
-import {useContext} from "react";
 import Swal from "sweetalert2";
 import {useNavigate} from "react-router-dom";
 import {addUser, editUser, findAllUsers, removeUser} from "../services/userService.js";
-import {AuthContext} from "../auth/context/AuthContext.jsx";
 import {useDispatch, useSelector} from "react-redux";
 import {
     getUsers,
@@ -14,12 +12,13 @@ import {
     userEdit,
     userRemove
 } from "../store/slices/users/userSlice.js";
+import {useAuth} from "../auth/hooks/useAuth.js";
 
 export const useUser = () => {
     const {users, userSelected, visibleForm, errors} = useSelector(state => state.users);
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const {login, handleLogout} = useContext(AuthContext);
+    const {login, handleLogout} = useAuth();
 
     const getAllUsers = async () => {
         try {

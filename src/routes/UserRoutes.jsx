@@ -2,16 +2,16 @@ import {Navigate, Route, Routes} from "react-router-dom";
 import {UserPage} from "../pages/UserPages.jsx";
 import {Navbar} from "../components/layout/Navbar.jsx";
 import {RegisterPages} from "../pages/RegisterPages.jsx";
-import {useAuth} from "../auth/hooks/useAuth.js";
+import {useSelector} from "react-redux";
 
 export const UserRoutes = () => {
-    const {login} = useAuth();
+    const {isAdmin} = useSelector(state => state.auth);
     return (
         <>
             <Navbar/>
             <Routes>
                 <Route path="users" element={<UserPage/>}/>
-                {login.isAdmin &&
+                {isAdmin &&
                     <>
                         <Route path="users/register"
                                element={<RegisterPages/>}/>
