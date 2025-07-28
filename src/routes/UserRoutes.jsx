@@ -2,11 +2,10 @@ import {Navigate, Route, Routes} from "react-router-dom";
 import {UserPage} from "../pages/UserPages.jsx";
 import {Navbar} from "../components/layout/Navbar.jsx";
 import {RegisterPages} from "../pages/RegisterPages.jsx";
-import {useContext} from "react";
-import {AuthContext} from "../auth/context/AuthContext.jsx";
+import {useAuth} from "../auth/hooks/useAuth.js";
 
 export const UserRoutes = () => {
-    const {login} = useContext(AuthContext);
+    const {login} = useAuth();
     return (
         <>
             <Navbar/>

@@ -1,16 +1,16 @@
 import {UserModalForm} from "../components/UserModalForm.jsx";
 import {UsersList} from "../components/UsersList.jsx";
-import {useContext, useEffect} from "react";
-import {UserContext} from "../context/UserContext.jsx";
-import {AuthContext} from "../auth/context/AuthContext.jsx";
+import {useEffect} from "react";
+import {useUser} from "../hooks/useUser.js";
+import {useAuth} from "../auth/hooks/useAuth.js";
 
 export const UserPage = () => {
 
     const {
         users, visibleForm, handleUserFormVisibility, getAllUsers,
-    } = useContext(UserContext);
+    } = useUser();
 
-    const {login} = useContext(AuthContext);
+    const {login} = useAuth();
 
     useEffect(() => {
         getAllUsers();

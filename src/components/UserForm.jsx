@@ -1,9 +1,9 @@
-import {useContext, useEffect, useState} from "react";
-import {UserContext} from "../context/UserContext.jsx";
+import {useEffect, useState} from "react";
+import {useUser} from "../hooks/useUser.js";
 
 export const UserForm = ({userSelected, handleUserFormVisibility}) => {
 
-    const {handleUserAdded, initialUserForm, errors} = useContext(UserContext);
+    const {handleUserAdded, initialUserForm, errors} = useUser();
 
     const [userForm, setUserForm] = useState(initialUserForm);
     const [checked, setChecked] = useState(userSelected.admin);

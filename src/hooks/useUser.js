@@ -1,45 +1,31 @@
-import {ADD_USER, EDIT_USER, GET_ALL_USERS, REMOVE_USER} from "../reducers/userAction.js";
-import {useContext, useReducer, useState} from "react";
-import {usersReducer} from "../reducers/usersReducer.js";
+import {ADD_USER, EDIT_USER} from "../reducers/userAction.js";
+import {useContext} from "react";
 import Swal from "sweetalert2";
 import {useNavigate} from "react-router-dom";
 import {addUser, editUser, findAllUsers, removeUser} from "../services/userService.js";
 import {AuthContext} from "../auth/context/AuthContext.jsx";
-
-const initialUsers = [];
-
-const initialUserForm = {
-    id: 0,
-    username: '',
-    password: '',
-    email: '',
-    admin: false,
-}
-
-const initialError = {
-    username: '',
-    password: '',
-    email: ''
-}
+import {useDispatch, useSelector} from "react-redux";
+import {
+    getUsers,
+    initialUserForm, loadingErrors,
+    onUserSelectedForm,
+    onVisibleForm,
+    userAdd,
+    userEdit,
+    userRemove
+} from "../store/slices/users/userSlice.js";
 
 export const useUser = () => {
-    const [users, dispatch] = useReducer(usersReducer, initialUsers);
-    const [userSelected, setUserSelected] = useState(initialUserForm);
-    const [visibleForm, setVisibleForm] = useState(false);
+    const {users, userSelected, visibleForm, errors} = useSelector(state => state.users);
+    const dispatch = useDispatch();
     const navigate = useNavigate();
-    const [errors, setErrors] = useState(initialError);
     const {login, handleLogout} = useContext(AuthContext);
 
     const getAllUsers = async () => {
-
         try {
             const result = await findAllUsers();
             if (result.status === 200) {
-                console.log(result);
-                dispatch({
-                    type: GET_ALL_USERS,
-                    payload: result.data
-                });
+                dispatch(getUsers(result.data));
             } else {
                 Swal.fire(
                     'Error',
@@ -65,8 +51,6 @@ export const useUser = () => {
                 );
             }
         }
-
-
     }
 
     const handleUserAdded = async (newUser) => {
@@ -85,15 +69,12 @@ export const useUser = () => {
         try {
             if (newUser.id === 0) {
                 result = await addUser(newUser);
+                dispatch(userAdd(result.data));
             } else {
                 result = await editUser(newUser);
+                dispatch(userEdit(result.data));
             }
             if (result && result.data) {
-                dispatch({
-                    type: type,
-                    payload: result.data,
-                });
-
                 Swal.fire(
                     type === ADD_USER ? 'User Created' : 'User Edited',
                     `The user ${newUser.username} has been ${type === ADD_USER ? 'created' : 'edited'}.`,
@@ -123,7 +104,7 @@ export const useUser = () => {
             }
 
             if (error.response && error.response.status === 400) {
-                setErrors(error.response.data);
+                dispatch(loadingErrors(error.response.data));
             } else {
                 throw error;
             }
@@ -153,10 +134,7 @@ export const useUser = () => {
             }).then(async (result) => {
                 if (result.isConfirmed) {
                     await removeUser(id);
-                    dispatch({
-                        type: REMOVE_USER,
-                        payload: {id}
-                    })
+                    dispatch(userRemove(id));
                     Swal.fire(
                         'Deleted!',
                         'The user has been deleted.',
@@ -178,36 +156,27 @@ export const useUser = () => {
     }
 
     const handleUserEdit = (id) => {
-        if (!login.isAdmin) {
-            Swal.fire(
-                'Permission Denied',
-                'You do not have permission to edit users.',
-                'error'
-            );
-            return;
-        }
-        setVisibleForm(true);
         const userToEdit = users.find((user) => user.id === id)
-        setUserSelected({...userToEdit})
+        dispatch(onUserSelectedForm(userToEdit));
     }
 
     const handleUserFormVisibility = () => {
-        setVisibleForm(!visibleForm);
-        setUserSelected(initialUserForm);
-        setErrors(initialError);
+        dispatch(onVisibleForm(!visibleForm));
+        if (!visibleForm) {
+            dispatch(onUserSelectedForm(initialUserForm));
+            dispatch(loadingErrors({}));
+        }
     }
 
     return {
         users,
-        userSelected,
-        initialUserForm,
-        visibleForm,
         errors,
         handleUserAdded,
         handleUserRemoved,
         handleUserFormVisibility,
         handleUserEdit,
         getAllUsers,
+        initialUserForm,
     }
 
 }

@@ -1,12 +1,11 @@
 import {UserRow} from "./UserRow";
-import {useContext} from "react";
-import {UserContext} from "../context/UserContext.jsx";
-import {AuthContext} from "../auth/context/AuthContext.jsx";
+import {useUser} from "../hooks/useUser.js";
+import {useAuth} from "../auth/hooks/useAuth.js";
 
 export const UsersList = () => {
 
-    const {users} = useContext(UserContext);
-    const {login} = useContext(AuthContext);
+    const {users} = useUser();
+    const {login} = useAuth();
 
     return (
         <div>

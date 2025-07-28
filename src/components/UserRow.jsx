@@ -1,12 +1,11 @@
 import {NavLink} from "react-router-dom";
-import {useContext} from "react";
-import {UserContext} from "../context/UserContext.jsx";
-import {AuthContext} from "../auth/context/AuthContext.jsx";
+import {useUser} from "../hooks/useUser.js";
+import {useAuth} from "../auth/hooks/useAuth.js";
 
 export const UserRow = ({id, username, email, admin}) => {
 
-    const {handleUserRemoved, handleUserEdit} = useContext(UserContext);
-    const {login} = useContext(AuthContext);
+    const {handleUserRemoved, handleUserEdit} = useUser();
+    const {login} = useAuth();
 
     return (
         <tr key={id}>

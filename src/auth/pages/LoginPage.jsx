@@ -1,6 +1,6 @@
-import {useContext, useState} from "react";
+import {useState} from "react";
 import Swal from "sweetalert2";
-import {AuthContext} from "../context/AuthContext.jsx";
+import {useAuth} from "../hooks/useAuth.js";
 
 const initialLoginForm = {
     username: '',
@@ -8,7 +8,7 @@ const initialLoginForm = {
 }
 
 export const LoginPage = () => {
-    const {handleLogin} = useContext(AuthContext);
+    const {handleLogin} = useAuth();
 
     const [loginForm, setLoginForm] = useState(initialLoginForm);
     const {username, password} = loginForm;

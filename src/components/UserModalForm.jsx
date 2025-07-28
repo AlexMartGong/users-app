@@ -1,10 +1,9 @@
 import {UserForm} from "./UserForm.jsx";
-import {useContext} from "react";
-import {UserContext} from "../context/UserContext.jsx";
+import {useUser} from "../hooks/useUser.js";
 
 export const UserModalForm = () => {
 
-    const {userSelected, handleUserFormVisibility} = useContext(UserContext);
+    const {userSelected, handleUserFormVisibility} = useUser();
 
     return (
         <>
