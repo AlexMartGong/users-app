@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const usersApi = axios.create({
-    baseURL: 'http://localhost:8080/api/users',
+    baseURL: `${import.meta.env.VITE_API_BASE_URL}/api/users`,
     timeout: 10000, // 10 segundos de timeout
 });
 

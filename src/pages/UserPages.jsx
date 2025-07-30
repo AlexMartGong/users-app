@@ -7,7 +7,7 @@ import {useAuth} from "../auth/hooks/useAuth.js";
 export const UserPage = () => {
 
     const {
-        users, visibleForm, handleUserFormVisibility, getAllUsers,
+        users, visibleForm, handleUserFormVisibility, getAllUsers, isLoading,
     } = useUser();
 
     const {login} = useAuth();
@@ -15,6 +15,20 @@ export const UserPage = () => {
     useEffect(() => {
         getAllUsers();
     }, []);
+
+    if (isLoading) {
+        return (
+            <div className="container mt-5">
+                <div className="row-center">
+                    <div className="col text-center">
+                        <div className="spinner-border text-primary spinner-border-lg" role="status">
+                            <span className="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <>

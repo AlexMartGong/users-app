@@ -21,6 +21,7 @@ export const userSlice = createSlice({
         userSelected: initialUserForm,
         visibleForm: false,
         errors: initialError,
+        isLoading: true,
     },
     reducers: {
         userAdd: (state, action) => {
@@ -46,6 +47,7 @@ export const userSlice = createSlice({
         },
         getUsers: (state, action) => {
             state.users = action.payload;
+            state.isLoading = false;
         },
         onUserSelectedForm: (state, action) => {
             state.userSelected = action.payload;

@@ -15,7 +15,7 @@ import {
 import {useAuth} from "../auth/hooks/useAuth.js";
 
 export const useUser = () => {
-    const {users, visibleForm, errors} = useSelector(state => state.users);
+    const {users, visibleForm, errors, isLoading} = useSelector(state => state.users);
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const {login, handleLogout} = useAuth();
@@ -170,6 +170,7 @@ export const useUser = () => {
     return {
         users,
         errors,
+        isLoading,
         handleUserAdded,
         handleUserRemoved,
         handleUserFormVisibility,
