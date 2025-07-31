@@ -2,7 +2,7 @@ import Swal from "sweetalert2";
 import {loginValidation} from "../service/authService.js";
 import {useNavigate} from "react-router-dom";
 import {useDispatch, useSelector} from "react-redux";
-import {onLogin, onLogout} from "../../store/slices/auth/authSlice.js";
+import {onInitLogin, onLogin, onLogout} from "../../store/slices/auth/authSlice.js";
 
 export const useAuth = () => {
     const dispatch = useDispatch();
@@ -12,6 +12,7 @@ export const useAuth = () => {
     const handleLogin = async ({username, password}) => {
 
         try {
+            dispatch(onInitLogin());
             const response = await loginValidation({username, password})
             const token = response.data.token;
             const claims = JSON.parse(atob(token.split('.')[1]));
@@ -44,6 +45,7 @@ export const useAuth = () => {
                 });
             }
             console.error("Error in handleLogin:", error);
+            dispatch(onLogout());
         }
     }
 

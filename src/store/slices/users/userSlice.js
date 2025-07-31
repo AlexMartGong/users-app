@@ -22,6 +22,17 @@ export const userSlice = createSlice({
         visibleForm: false,
         errors: initialError,
         isLoading: true,
+        pagination: {
+            page: 0,
+            size: 10,
+            totalElements: 0,
+            totalPages: 0,
+            first: true,
+            last: false,
+            empty: false,
+        },
+        sortBy: 'id',
+        sortDir: 'asc',
     },
     reducers: {
         userAdd: (state, action) => {
@@ -46,7 +57,17 @@ export const userSlice = createSlice({
             state.visibleForm = false;
         },
         getUsers: (state, action) => {
-            state.users = action.payload;
+            const {content, page, size, totalElements, totalPages, first, last, empty} = action.payload;
+            state.users = content;
+            state.pagination = {
+                page,
+                size,
+                totalElements,
+                totalPages,
+                first,
+                last,
+                empty
+            };
             state.isLoading = false;
         },
         onUserSelectedForm: (state, action) => {

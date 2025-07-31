@@ -4,6 +4,7 @@ const initialLoginState = JSON.parse(sessionStorage.getItem("login")) || {
     isAuth: false,
     isAdmin: false,
     user: undefined,
+    isLoginLoading: false,
 }
 
 export const authSlice = createSlice({
@@ -14,15 +15,21 @@ export const authSlice = createSlice({
             state.isAuth = true;
             state.user = action.payload.user;
             state.isAdmin = action.payload.isAdmin;
+            state.isLoginLoading = false;
         },
         onLogout: (state) => {
             state.isAuth = false;
             state.user = undefined;
             state.isAdmin = false;
+            state.isLoginLoading = false;
+        },
+        onInitLogin: (state) => {
+            state.isLoginLoading = true;
         }
     }
 });
 export const {
     onLogin,
-    onLogout
+    onLogout,
+    onInitLogin,
 } = authSlice.actions;

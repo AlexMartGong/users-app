@@ -1,7 +1,7 @@
 import {ADD_USER, EDIT_USER} from "../reducers/userAction.js";
 import Swal from "sweetalert2";
 import {useNavigate} from "react-router-dom";
-import {addUser, editUser, findAllUsers, removeUser} from "../services/userService.js";
+import {addUser, editUser, findAllUserPages, removeUser} from "../services/userService.js";
 import {useDispatch, useSelector} from "react-redux";
 import {
     getUsers,
@@ -15,14 +15,14 @@ import {
 import {useAuth} from "../auth/hooks/useAuth.js";
 
 export const useUser = () => {
-    const {users, visibleForm, errors, isLoading} = useSelector(state => state.users);
+    const {users, visibleForm, errors, isLoading, pagination} = useSelector(state => state.users);
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const {login, handleLogout} = useAuth();
 
-    const getAllUsers = async () => {
+    const getAllUsers = async (page, size, sortBy, sortDir) => {
         try {
-            const result = await findAllUsers();
+            const result = await findAllUserPages(page, size, sortBy, sortDir);
             if (result.status === 200) {
                 dispatch(getUsers(result.data));
             } else {
@@ -171,6 +171,7 @@ export const useUser = () => {
         users,
         errors,
         isLoading,
+        pagination,
         handleUserAdded,
         handleUserRemoved,
         handleUserFormVisibility,

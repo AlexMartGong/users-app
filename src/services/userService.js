@@ -8,6 +8,21 @@ export const findAllUsers = async () => {
     }
 }
 
+export const findAllUserPages = async (page = 0, size = 5, sortBy = 'id', sortDir = 'asc') => {
+    try {
+        return await usersApi.get('', {
+            params: {
+                page,
+                size,
+                sortBy,
+                sortDir,
+            }
+        });
+    } catch (error) {
+        throw new Error(`Failed to fetch user pages: ${error.message}`);
+    }
+}
+
 export const findUserById = async (id) => {
     try {
         return await usersApi.get(`/${id}`);

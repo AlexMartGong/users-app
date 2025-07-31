@@ -11,6 +11,7 @@ export const UserRoutes = () => {
             <Navbar/>
             <Routes>
                 <Route path="users" element={<UserPage/>}/>
+                <Route path="users/page/:page" element={<UserPage/>}/>
                 {isAdmin &&
                     <>
                         <Route path="users/register"

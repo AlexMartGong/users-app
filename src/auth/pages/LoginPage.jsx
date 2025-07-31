@@ -76,7 +76,6 @@ export const LoginPage = () => {
                                     </div>
                                 </div>
 
-                                {/* Password Field */}
                                 <div className="mb-4">
                                     <label htmlFor="password" className="form-label fw-medium">
                                         <i className="bi bi-lock-fill me-2 text-primary"></i>
@@ -98,7 +97,7 @@ export const LoginPage = () => {
                                         />
                                     </div>
                                 </div>
-                                {/* Login Button */}
+
                                 <div className="d-grid mb-3">
                                     <button type="submit" className="btn btn-primary btn-lg py-2 fw-medium">
                                         <i className="bi bi-box-arrow-in-right me-2"></i>
@@ -106,7 +105,6 @@ export const LoginPage = () => {
                                     </button>
                                 </div>
 
-                                {/* Divider */}
                                 <div className="position-relative mb-3">
                                     <hr className="text-muted"/>
                                     <span
