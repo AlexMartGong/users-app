@@ -1,8 +1,6 @@
-import {useSelector} from "react-redux";
 import {Link} from "react-router-dom";
 
-export const Paginator = ({url}) => {
-    const {pagination} = useSelector(state => state.users);
+export const Paginator = ({url, pagination}) => {
     const {page, size, totalElements, totalPages, first, last} = pagination;
 
     // Don't render pagination if there's no data or only one page

@@ -12,14 +12,14 @@ export const UserPage = () => {
     const currentPage = pageParam ? parseInt(pageParam) : 0;
 
     const {
-        users, visibleForm, handleUserFormVisibility, getAllUsers, isLoading,
+        users, visibleForm, handleUserFormVisibility, getAllUsers, isLoading, pagination,
     } = useUser();
 
     const {login} = useAuth();
 
     const loadUsers = useCallback(() => {
         getAllUsers(currentPage);
-    }, [getAllUsers, currentPage]);
+    }, [currentPage]);
 
     useEffect(() => {
         loadUsers();
@@ -43,20 +43,20 @@ export const UserPage = () => {
         <>
             {!visibleForm || <UserModalForm/>}
 
-                <div className="container mt-5">
-                    <div className="row">
-                        <div className="col">
-                            {(visibleForm || !login.isAdmin) ||
-                                <button className="btn btn-primary" onClick={handleUserFormVisibility}>Add
-                                    User</button>}
-                            {users.length === 0 ? <p className="alert alert-warning">There are no users</p> :
-                                <>
-                                    <UsersList/>
-                                    <Paginator url={'/users/page'}/>
-                                </>
-                            }
-                        </div>
+            <div className="container mt-5">
+                <div className="row">
+                    <div className="col">
+                        {(visibleForm || !login.isAdmin) ||
+                            <button className="btn btn-primary" onClick={handleUserFormVisibility}>Add
+                                User</button>}
+                        {users.length === 0 ? <p className="alert alert-warning">There are no users</p> :
+                            <>
+                                <UsersList/>
+                                <Paginator url={'/users/page'} pagination={pagination}/>
+                            </>
+                        }
                     </div>
                 </div>
+            </div>
         </>)
 }
